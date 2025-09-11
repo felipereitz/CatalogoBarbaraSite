@@ -4,6 +4,9 @@
     --background-color: #f8f9fa;
     --card-background: #ffffff;
     --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --success-color: #28a745; /* Cor de sucesso para descontos */
+    --danger-color: #dc3545;  /* Cor de alerta para validade */
+    --muted-color: #6c757d;   /* Cor para textos secundários */
 }
 
 body {
@@ -24,14 +27,110 @@ body {
 main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 0.75rem; /* Espaçamento lateral menor para mobile */
+    padding: 0 1rem; 
 }
+
+/* --- INÍCIO: ESTILOS MODERNOS E RESPONSIVOS PARA OS FILTROS --- */
+
+/* Container Principal dos Filtros */
+.filter-container {
+    display: flex;
+    flex-direction: column; /* Layout em coluna por padrão (mobile-first) */
+    gap: 1rem; /* Espaçamento entre os grupos de filtro e o botão */
+    max-width: 500px; /* Largura máxima para não ficar muito largo em telas maiores */
+    margin: 0 auto 2rem auto; /* Centraliza e adiciona margem inferior */
+    padding: 0 1rem; /* Adiciona padding nas laterais */
+}
+
+/* Grupo de Label + Select */
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo do Label (Texto acima do menu) */
+.filter-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted-color);
+    margin-bottom: 0.25rem; /* Pequeno espaço entre o label e o select */
+}
+
+/* Estilo principal para os menus e botão */
+.filter-container select,
+.filter-container button {
+    width: 100%; /* Ocupa toda a largura do container */
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px; /* Bordas mais arredondadas */
+    background-color: var(--card-background);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Estilização específica do menu <select> para um visual moderno */
+.filter-container select {
+    -webkit-appearance: none; /* Remove o estilo padrão do navegador (Chrome, Safari) */
+    -moz-appearance: none; /* Remove o estilo padrão do navegador (Firefox) */
+    appearance: none; /* Remove o estilo padrão do navegador */
+    
+    /* Adiciona uma seta personalizada usando SVG embutido */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1em;
+    padding-right: 2.5rem; /* Garante que o texto não sobreponha a seta */
+}
+
+/* Efeito de foco para acessibilidade e feedback visual */
+.filter-container select:focus,
+.filter-container button:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* Estilo do Botão */
+.filter-container button {
+    background-color: #6c757d; /* Um cinza mais neutro */
+    color: white;
+    border-color: #6c757d;
+    font-weight: 500;
+    margin-top: 0.5rem; /* Espaço extra acima do botão */
+}
+
+.filter-container button:hover {
+    background-color: #5a6268;
+}
+
+
+/* --- Media Query para Telas Maiores (Tablets e Desktops) --- */
+@media (min-width: 768px) {
+    .filter-container {
+        flex-direction: row; /* Volta para o layout em linha */
+        max-width: 1200px;  /* Ocupa a mesma largura do grid de produtos */
+        align-items: flex-end; /* Alinha os itens na base */
+        gap: 1.5rem;
+    }
+
+    .filter-group {
+        flex-grow: 1; /* Faz os grupos de filtro crescerem para ocupar o espaço */
+    }
+
+    .filter-container button {
+        margin-top: 0; /* Remove a margem superior no layout em linha */
+        width: auto; /* Largura automática baseada no conteúdo */
+        flex-shrink: 0; /* Impede que o botão encolha */
+        padding: 0.8rem 1.5rem;
+    }
+}
+/* --- FIM DOS ESTILOS DOS FILTROS --- */
 
 .product-grid {
     display: grid;
-    /* ALTERAÇÃO PRINCIPAL: Cards com no mínimo 150px. Isso força 2 colunas no mobile */
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 0.75rem; /* Espaçamento menor entre os cards */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
 }
 
 .product-card {
@@ -51,8 +150,7 @@ main {
 
 .product-image-container {
     width: 100%;
-    /* ALTERADO: Imagem retangular (proporção 4:3) para ocupar menos altura */
-    padding-top: 75%; 
+    padding-top: 100%; 
     position: relative;
     background-color: #eee;
 }
@@ -67,38 +165,95 @@ main {
 }
 
 .product-info {
-    /* ALTERADO: Menos preenchimento interno para caber mais informação */
-    padding: 0.75rem;
+    padding: 1rem;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
 }
 
 .product-name {
-    /* ALTERADO: Fonte menor */
     font-size: 0.9rem; 
     font-weight: 600;
+    line-height: 1.3;
     margin: 0 0 0.25rem 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 2.34rem;
 }
 
 .product-brand {
-    /* ALTERADO: Fonte menor */
     font-size: 0.8rem;
-    color: #6c757d;
+    color: var(--muted-color);
     margin: 0 0 0.5rem 0;
 }
 
+.price-container {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.original-price {
+    font-size: 0.85rem;
+    color: var(--muted-color);
+    text-decoration: line-through;
+    line-height: 1;
+    margin: 0;
+}
+
 .product-price {
-    /* ALTERADO: Fonte menor */
     font-size: 1.1rem;
     font-weight: bold;
     color: var(--primary-color);
-    margin-top: auto;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.product-price.discounted {
+    color: var(--success-color);
+    font-size: 1.25rem;
+}
+
+.discount-validity {
+    font-size: 0.75rem;
+    color: var(--danger-color);
+    margin: 0;
 }
 
 .status-message {
     grid-column: 1 / -1;
     text-align: center;
     font-size: 1.2rem;
-    color: #6c757d;
+    color: var(--muted-color);
+}
+
+
+/* --- ESTILOS PARA O BOTÃO FLUTUANTE DE WHATSAPP --- */
+
+.whatsapp-fab {
+    position: fixed; /* Posição fixa na tela */
+    width: 60px;
+    height: 60px;
+    bottom: 25px; /* Distância da parte inferior */
+    right: 25px;  /* Distância da parte direita */
+    background-color: #25D366; /* Cor oficial do WhatsApp */
+    color: #FFF;
+    border-radius: 50%; /* Deixa o botão redondo */
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.25);
+    z-index: 1000; /* Garante que fique sobre todos os outros elementos */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.whatsapp-fab:hover {
+    transform: scale(1.1); /* Efeito de zoom ao passar o mouse */
 }
